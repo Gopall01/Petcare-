@@ -30,10 +30,11 @@ describe('validation schemas', () => {
   })
 
   it('validates appointment creation schema', () => {
+    const futureDate = new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString()
     const payload = {
       hewanId: 'pet123',
       dokterId: 'doc123',
-      tanggal: '2026-06-10T09:00:00.000Z',
+      tanggal: futureDate,
       waktu: '09:00',
       jenis: 'PEMERIKSAAN',
     }

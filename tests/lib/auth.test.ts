@@ -23,7 +23,8 @@ vi.mock('bcryptjs', () => ({
 vi.mock('next-auth', () => {
   return {
     default: (config: any) => {
-      capturedAuthorize = config.providers?.[0]?.authorize
+      const provider = config.providers?.[0]
+      capturedAuthorize = provider?.options?.authorize ?? provider?.authorize
       return {
         handlers: {},
         auth: vi.fn(),
