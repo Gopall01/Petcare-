@@ -34,7 +34,7 @@ RUN npm run build
 FROM node:20-bullseye-slim AS runner
 WORKDIR /app
 ENV NODE_ENV=production
-ENV PORT=3000
+ENV PORT=8080
 RUN mkdir -p public
 COPY --from=builder /app/.next/standalone ./
 COPY --from=builder /app/.next/static ./.next/static
@@ -42,5 +42,5 @@ COPY --from=builder /app/public ./public
 COPY --from=builder /app/prisma ./prisma
 RUN npx prisma generate || true
     
-EXPOSE 3000
+EXPOSE 8080
 CMD ["node","server.js"]
