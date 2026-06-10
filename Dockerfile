@@ -40,7 +40,9 @@ COPY --from=builder /app/.next/standalone ./
 COPY --from=builder /app/.next/static ./.next/static
 COPY --from=builder /app/public ./public
 COPY --from=builder /app/prisma ./prisma
-RUN npx prisma generate || true
-    
+COPY --from=builder /app/node_modules ./node_modules
+COPY ./scripts/entrypoint.sh ./entrypoint.sh
+RUN chmod +x ./entrypoint.sh
+
 EXPOSE 8080
-CMD ["node","server.js"]
+CMD ["./entrypoint.sh"]

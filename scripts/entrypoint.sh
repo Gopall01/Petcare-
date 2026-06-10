@@ -1,13 +1,16 @@
 #!/bin/bash
+set -e
 
-# Run Prisma migrations before starting the server
-npx prisma migrate deploy
-status=$?
-
-if [ $status -ne 0 ]; then
-  echo "Prisma migration failed with status $status"
-  exit $status
+if [ -d "./prisma/migrations" ]; then
+  echo "Running Prisma migrations..."
+  npx prisma migrate deploy
+else
+  echo "Pushing Prisma schema to the database..."
+  npx prisma db push --accept-data-loss
 fi
 
-# Start the server
+echo "Seeding database..."
+npx prisma db seed
+
+echo "Starting server..."
 node server.js

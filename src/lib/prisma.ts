@@ -1,8 +1,8 @@
 import { PrismaClient } from '@prisma/client'
-import { validateEnv } from './env'
+import { validateDatabaseEnv } from './env'
 
-// Validate environment variables on startup
-validateEnv()
+// Validate Prisma-specific environment variables on startup
+validateDatabaseEnv()
 
 declare global {
   // eslint-disable-next-line
