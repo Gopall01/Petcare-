@@ -40,7 +40,7 @@ COPY --from=builder /app/.next/standalone ./
 COPY --from=builder /app/.next/static ./.next/static
 COPY --from=builder /app/public ./public
 COPY --from=builder /app/prisma ./prisma
-COPY scripts/entrypoint.sh ./
+COPY --from=builder /app/scripts/entrypoint.sh ./
 RUN chmod +x ./entrypoint.sh
 EXPOSE 3000
 CMD ["./entrypoint.sh"]
