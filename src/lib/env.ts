@@ -14,10 +14,10 @@ export function validateEnv(): void {
     'SMTP_FROM',
   ]
 
-  // During build (npm run build) Next.js evaluates server modules — skip
-  // strict environment validation during the build step so CI/build systems
-  // that provide envs at runtime don't fail the compile.
-  if (process.env.npm_lifecycle_event === 'build') {
+  // Skip strict validation during build time. This can be triggered either
+  // by `npm run build` (npm_lifecycle_event) or by an explicit build flag
+  // `NEXT_BUILD_SKIP_VALIDATION` set in the builder environment.
+  if (process.env.npm_lifecycle_event === 'build' || process.env.NEXT_BUILD_SKIP_VALIDATION === '1') {
     return
   }
 
