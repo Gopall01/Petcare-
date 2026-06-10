@@ -1,7 +1,5 @@
 import NextAuth from 'next-auth'
 import CredentialsProvider from 'next-auth/providers/credentials'
-import bcrypt from 'bcryptjs'
-import { prisma } from '@/lib/prisma'
 import type { User } from '@prisma/client'
 import type { JWT } from 'next-auth/jwt'
 
@@ -31,9 +29,11 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
         if (!credentials?.email || !credentials?.password) return null
         const email = credentials.email as string
         const password = credentials.password as string
+        const { prisma } = await import('@/lib/prisma')
+        const { compare } = await import('bcryptjs')
         const user = await prisma.user.findUnique({ where: { email } })
         if (!user) return null
-        const isValid = await bcrypt.compare(password, user.password)
+        const isValid = await compare(password, user.password)
         if (!isValid) return null
         return { id: user.id, name: user.name, email: user.email, role: user.role, avatar: user.avatar }
       },
